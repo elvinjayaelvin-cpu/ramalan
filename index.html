@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESTINY MATCH</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --gold:#e9c77e;
+    --purple:#a98ae8;
+    --dark:#0c0a19;
+    --card:#19152b;
+    --muted:#b6aecb;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--dark);
+    color:white;
+    min-height:100vh;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 15% 15%,#57317a44,transparent 35%),
+    radial-gradient(circle at 85% 80%,#b17c4640,transparent 35%);
+    z-index:-1;
+}
+
+header {
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ffffff18;
+}
+
+.logo {
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:23px;
+    letter-spacing:2px;
+}
+
+.logo span {color:white;}
+
+.nav {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.hero {
+    text-align:center;
+    padding:60px 20px 35px;
+    max-width:850px;
+    margin:auto;
+}
+
+.hero-icon {
+    font-size:55px;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(35px,6vw,58px);
+    margin-bottom:18px;
+}
+
+.hero h1 span {color:var(--gold);}
+
+.hero p {
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.container {
+    max-width:950px;
+    margin:auto;
+    padding:20px;
+}
+
+.card {
+    background:linear-gradient(145deg,#211b37,#151123);
+    border:1px solid #ffffff18;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:25px;
+    box-shadow:0 15px 40px #0004;
+}
+
+.card-title {
+    font-family:'Playfair Display',serif;
+    color:var(--gold);
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.subtitle {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.field.full {grid-column:1/-1;}
+
+label {
+    font-size:13px;
+    color:#e3d9f1;
+    font-weight:600;
+}
+
+input,select {
+    width:100%;
+    background:#100e20;
+    border:1px solid #514369;
+    color:white;
+    padding:14px;
+    border-radius:10px;
+    font-size:14px;
+    outline:none;
+    font-family:inherit;
+}
+
+input:focus,select:focus {
+    border-color:var(--gold);
+}
+
+select option {background:#19152b;}
+
+button {
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.main-btn {
+    width:100%;
+    padding:16px;
+    margin-top:25px;
+    border-radius:12px;
+    background:linear-gradient(100deg,#b98b48,#f1d69c);
+    color:#20172b;
+    font-weight:700;
+    font-size:15px;
+}
+
+.main-btn:hover {
+    transform:translateY(-2px);
+}
+
+#result {display:none;}
+
+.result-header {
+    text-align:center;
+    padding:20px 0 30px;
+}
+
+.result-header .symbol {
+    font-size:65px;
+    color:var(--gold);
+}
+
+.result-header h2 {
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    color:var(--gold);
+    margin:10px 0;
+}
+
+.result-header p {color:var(--muted);}
+
+.result-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.result-box {
+    background:#100e20;
+    padding:20px;
+    border-radius:13px;
+    border:1px solid #ffffff12;
+}
+
+.result-box small {color:var(--muted);}
+
+.result-box h3 {
+    color:var(--gold);
+    margin-top:7px;
+    font-size:19px;
+}
+
+.result-box p {
+    color:#cfc6df;
+    font-size:13px;
+    margin-top:7px;
+    line-height:1.6;
+}
+
+.result-section {
+    padding:23px 0;
+    border-top:1px solid #ffffff18;
+}
+
+.result-section h3 {
+    color:var(--gold);
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+    margin-bottom:13px;
+}
+
+.result-section p {
+    color:#d2c9e0;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.result-section ul {
+    padding-left:20px;
+    color:#d2c9e0;
+    line-height:2;
+    font-size:14px;
+}
+
+/* GALERI MONYET */
+
+.monkey-gallery {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.monkey-card {
+    background:#100e20;
+    border:1px solid #66517e;
+    border-radius:15px;
+    overflow:hidden;
+    text-align:center;
+    transition:.3s;
+}
+
+.monkey-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+}
+
+.monkey-card img {
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    display:block;
+    background:#282039;
+}
+
+.monkey-card h4 {
+    color:var(--gold);
+    padding:13px 5px 5px;
+    font-family:'Playfair Display',serif;
+}
+
+.monkey-card p {
+    color:var(--muted);
+    font-size:12px;
+    padding:5px 10px 15px;
+}
+
+.score {
+    text-align:center;
+    margin:25px 0;
+}
+
+.score-number {
+    font-size:55px;
+    font-weight:bold;
+    color:var(--gold);
+}
+
+.progress {
+    background:#ffffff18;
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.progress-fill {
+    height:100%;
+    background:linear-gradient(90deg,#9471d0,#e9c77e);
+    width:0;
+    transition:width 1s;
+}
+
+.match-list {
+    display:grid;
+    gap:12px;
+}
+
+.match-item {
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    background:#100e20;
+    border-radius:10px;
+    color:#e8d9f4;
+    gap:10px;
+}
+
+.match-item strong {color:var(--gold);}
+
+.action-buttons {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.action-btn {
+    flex:1;
+    min-width:120px;
+    padding:13px;
+    border-radius:10px;
+    font-weight:600;
+    background:#493866;
+    color:white;
+}
+
+.action-btn.gold {
+    background:var(--gold);
+    color:#21152a;
+}
+
+.notice {
+    color:#a99fb9;
+    font-size:11px;
+    line-height:1.7;
+    text-align:center;
+    margin-top:20px;
+}
+
+footer {
+    text-align:center;
+    padding:35px 20px;
+    border-top:1px solid #ffffff15;
+    color:#968ca8;
+    font-size:12px;
+    line-height:2;
+}
+
+@media(max-width:650px) {
+    header {padding:20px;}
+    .nav {display:none;}
+    .card {padding:20px;}
+    .form-grid,.result-grid {grid-template-columns:1fr;}
+    .monkey-gallery {grid-template-columns:repeat(2,1fr);}
+    .monkey-card img {height:170px;}
+    .result-header h2 {font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ DESTINY <span>MATCH</span></div>
+    <div class="nav">ASTROLOGY • LOVE</div>
+</header>
+
+<section class="hero">
+    <div class="hero-icon"></div>
+    <h1>Temukan <span>Takdir Cintamu</span></h1>
+    <p>
+        Siapa tahu jodohmu selama ini sedang menunggu?
+        Masukkan data kelahiranmu dan temukan kandidat
+        pasangan paling menggemaskan!
+    </p>
+</section>
+
+<main class="container">
+
+<section class="card" id="formSection">
+
+    <h2 class="card-title">✧ Data Kelahiran</h2>
+    <p class="subtitle">
+        Lengkapi informasi berikut untuk memulai pencarian jodoh.
+    </p>
+
+    <form id="loveForm">
+
+        <div class="form-grid">
+
+            <div class="field full">
+                <label>Nama Lengkap</label>
+                <input id="nama" type="text"
+                placeholder="Masukkan nama kamu" required>
+            </div>
+
+            <div class="field">
+                <label>Jenis Kelamin</label>
+                <select id="gender" required>
+                    <option value="">Pilih jenis kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Mencari Pasangan</label>
+                <select id="preference" required>
+                    <option value="">Pilih pasangan</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Semua gender">Semua gender</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Tanggal Lahir</label>
+                <input id="tanggal" type="date" required>
+            </div>
+
+            <div class="field">
+                <label>Jam Lahir</label>
+                <input id="jam" type="time" required>
+            </div>
+
+            <div class="field full">
+                <label>Kota Kelahiran</label>
+                <input id="kota" type="text"
+                placeholder="Contoh: Batam" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="main-btn">
+            TEMUKAN JODOHKU
+        </button>
+
+    </form>
+
+    <p class="notice">
+        Data hanya diproses di browser dan tidak disimpan ke server.
+    </p>
+
+</section>
+
+
+<section class="card" id="result">
+
+    <div class="result-header">
+        <div class="symbol"></div>
+        <h2>Hasil Destiny Match</h2>
+        <p id="welcome"></p>
+    </div>
+
+    <div class="result-grid">
+
+        <div class="result-box">
+            <small>Zodiak Kamu</small>
+            <h3 id="zodiac"></h3>
+            <p id="zodiacDesc"></p>
+        </div>
+
+        <div class="result-box">
+            <small>Angka Kehidupan</small>
+            <h3 id="lifePath"></h3>
+            <p id="lifeDesc"></p>
+        </div>
+
+        <div class="result-box">
+            <small>Unsur Zodiak</small>
+            <h3 id="element"></h3>
+            <p id="elementDesc"></p>
+        </div>
+
+        <div class="result-box">
+            <small>Data Kelahiran</small>
+            <h3 id="birthInfo"></h3>
+            <p id="birthCity"></p>
+        </div>
+
+    </div>
+
+    <div class="result-section">
+
+        <h3>♡ Referensi Wajah Calon Pasangan</h3>
+
+        <p>
+            Selamat! Berikut enam kandidat jodoh spesialmu.
+            Pilih yang paling menarik perhatianmu. ❤️
+        </p>
+
+        <div class="monkey-gallery" id="monkeyGallery"></div>
+
+        <p class="notice">
+            Semua foto ini hanya untuk hiburan.
+            Jangan sampai salah pilih, ya! 😂
+        </p>
+
+    </div>
+
+    <div class="result-section">
+        <h3>♡ Gambaran Pasangan Ideal</h3>
+        <p id="partner"></p>
+    </div>
+
+    <div class="result-section">
+        <h3>✧ Gambaran Fisik</h3>
+        <p id="physical"></p>
+    </div>
+
+    <div class="result-section">
+        <h3>✧ Karakter dan Kepribadian</h3>
+        <ul id="character"></ul>
+    </div>
+
+    <div class="result-section">
+        <h3>♡ Zodiak yang Berpotensi Cocok</h3>
+        <div class="match-list" id="matches"></div>
+    </div>
+
+    <div class="result-section">
+        <h3>✧ Kecocokan Cinta</h3>
+        <div class="score">
+            <div class="score-number" id="score">0%</div>
+            <p>Skor kecocokan ilustratif</p>
+            <div class="progress">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+        </div>
+        <p id="scoreDesc"></p>
+    </div>
+
+    <div class="result-section">
+        <h3>✧ Pesan Perjalanan Cintamu</h3>
+        <p id="message"></p>
+    </div>
+
+    <div class="action-buttons">
+        <button class="action-btn gold" onclick="copyResult()">
+            Salin Hasil
+        </button>
+
+        <button class="action-btn" onclick="shareResult()">
+            Bagikan
+        </button>
+
+        <button class="action-btn" onclick="resetForm()">
+            Ramal Ulang
+        </button>
+    </div>
+
+    <p class="notice">
+        DESTINY MATCH adalah aplikasi hiburan.
+        Hasil zodiak dan numerologi bukan prediksi ilmiah.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    ✦ DESTINY MATCH ✦<br>
+    Love is Written in the Stars...<br>
+    © 2026 Destiny Match
+</footer>
+
+
+<script>
+
+// DATA ZODIAK
+
+const zodiacData = [
+{name:"Capricorn",symbol:"♑",start:[12,22],end:[1,19],element:"Tanah",
+desc:"Disiplin, bertanggung jawab, dan menyukai kestabilan."},
+
+{name:"Aquarius",symbol:"♒",start:[1,20],end:[2,18],element:"Udara",
+desc:"Mandiri, kreatif, dan berpikiran terbuka."},
+
+{name:"Pisces",symbol:"♓",start:[2,19],end:[3,20],element:"Air",
+desc:"Romantis, intuitif, dan penuh empati."},
+
+{name:"Aries",symbol:"♈",start:[3,21],end:[4,19],element:"Api",
+desc:"Berani, energik, dan penuh inisiatif."},
+
+{name:"Taurus",symbol:"♉",start:[4,20],end:[5,20],element:"Tanah",
+desc:"Setia, sabar, dan menyukai kenyamanan."},
+
+{name:"Gemini",symbol:"♊",start:[5,21],end:[6,20],element:"Udara",
+desc:"Ceria, komunikatif, dan penuh rasa ingin tahu."},
+
+{name:"Cancer",symbol:"♋",start:[6,21],end:[7,22],element:"Air",
+desc:"Penyayang, perhatian, dan dekat dengan keluarga."},
+
+{name:"Leo",symbol:"♌",start:[7,23],end:[8,22],element:"Api",
+desc:"Percaya diri, hangat, dan penuh semangat."},
+
+{name:"Virgo",symbol:"♍",start:[8,23],end:[9,22],element:"Tanah",
+desc:"Teliti, praktis, dan bertanggung jawab."},
+
+{name:"Libra",symbol:"♎",start:[9,23],end:[10,22],element:"Udara",
+desc:"Romantis, diplomatis, dan menyukai keharmonisan."},
+
+{name:"Scorpio",symbol:"♏",start:[10,23],end:[11,21],element:"Air",
+desc:"Intens, setia, dan memiliki perasaan mendalam."},
+
+{name:"Sagitarius",symbol:"♐",start:[11,22],end:[12,21],element:"Api",
+desc:"Optimis, petualang, dan menyukai kebebasan."}
+];
+
+
+// DATA PASANGAN
+
+const partnerData = {
+Aries:{
+ideal:"Pasangan yang tenang tetapi memiliki pendirian kuat, mampu mengimbangi semangat dan spontanitasmu.",
+physical:"Gambaran simbolis berupa wajah ekspresif, senyum menarik, dan penampilan percaya diri.",
+traits:["Berani dan mandiri","Jujur dalam hubungan","Mendukung impian pasangan","Memiliki semangat tinggi"]
+},
+Taurus:{
+ideal:"Pasangan yang setia, sabar, menyukai kestabilan, dan mampu membangun kehidupan bersama.",
+physical:"Gambaran wajah lembut, mata teduh, penampilan rapi, dan aura menenangkan.",
+traits:["Penyayang dan setia","Sabar menghadapi masalah","Menyukai kenyamanan","Menghargai komitmen"]
+},
+Gemini:{
+ideal:"Pasangan yang cerdas, humoris, komunikatif, dan bisa menjadi teman diskusi terbaik.",
+physical:"Gambaran wajah ekspresif, senyum ceria, dan gaya kasual.",
+traits:["Pandai berkomunikasi","Ceria dan humoris","Memiliki rasa ingin tahu","Terbuka terhadap hal baru"]
+},
+Cancer:{
+ideal:"Pasangan yang hangat, perhatian, dan mengutamakan kedekatan emosional serta keluarga.",
+physical:"Gambaran wajah lembut, mata teduh, dan senyum hangat.",
+traits:["Penuh kasih sayang","Memiliki empati tinggi","Dekat dengan keluarga","Setia dan perhatian"]
+},
+Leo:{
+ideal:"Pasangan yang percaya diri, hangat, menyenangkan, dan menghargai kelebihanmu.",
+physical:"Gambaran wajah menawan, penampilan elegan, dan aura percaya diri.",
+traits:["Optimis dan ceria","Penuh perhatian","Memiliki pendirian","Menghargai pasangan"]
+},
+Virgo:{
+ideal:"Pasangan yang dewasa, teliti, sederhana, dan memiliki tujuan hidup yang jelas.",
+physical:"Gambaran wajah oval, mata teduh, penampilan bersih, dan gaya natural.",
+traits:["Teliti dan bertanggung jawab","Sederhana dan praktis","Penyayang","Menghargai keteraturan"]
+},
+Libra:{
+ideal:"Pasangan romantis yang menghargai keseimbangan, keindahan, dan komunikasi.",
+physical:"Gambaran wajah proporsional, senyum manis, dan penampilan anggun.",
+traits:["Diplomatis dan ramah","Romantis","Menyukai keharmonisan","Menghargai keadilan"]
+},
+Scorpio:{
+ideal:"Pasangan yang setia, mendalam secara emosional, dan serius dalam hubungan.",
+physical:"Gambaran mata ekspresif, tatapan kuat, dan aura menarik.",
+traits:["Setia dan berkomitmen","Memiliki empati","Berpendirian kuat","Menghargai kepercayaan"]
+},
+Sagitarius:{
+ideal:"Pasangan yang optimis, menyukai petualangan, dan memberikan ruang untuk berkembang.",
+physical:"Gambaran senyum ceria, ekspresi terbuka, dan gaya santai.",
+traits:["Optimis dan spontan","Menyukai pengalaman baru","Jujur dan terbuka","Mandiri"]
+},
+Capricorn:{
+ideal:"Pasangan yang matang, pekerja keras, dan mengutamakan masa depan bersama.",
+physical:"Gambaran penampilan klasik, wajah tegas, dan aura dewasa.",
+traits:["Bertanggung jawab","Disiplin","Setia","Memiliki tujuan hidup"]
+},
+Aquarius:{
+ideal:"Pasangan yang unik, berpikiran terbuka, kreatif, dan menghargai kebebasan.",
+physical:"Gambaran penampilan modern, ekspresi menarik, dan aura independen.",
+traits:["Kreatif dan inovatif","Mandiri","Terbuka terhadap perbedaan","Komunikatif"]
+},
+Pisces:{
+ideal:"Pasangan yang lembut, romantis, penuh empati, dan mampu memahami perasaanmu.",
+physical:"Gambaran mata lembut, wajah manis, dan penampilan natural.",
+traits:["Penyayang dan romantis","Peka terhadap perasaan","Kreatif","Menghargai kedekatan emosional"]
+}
+};
+
+
+// KEC0COKAN ZODIAK
+
+const compatibility = {
+Aries:["Leo","Sagitarius","Gemini","Aquarius"],
+Taurus:["Virgo","Capricorn","Cancer","Pisces"],
+Gemini:["Libra","Aquarius","Aries","Leo"],
+Cancer:["Pisces","Scorpio","Taurus","Virgo"],
+Leo:["Aries","Sagitarius","Gemini","Libra"],
+Virgo:["Taurus","Capricorn","Cancer","Scorpio"],
+Libra:["Gemini","Aquarius","Leo","Sagitarius"],
+Scorpio:["Cancer","Pisces","Virgo","Capricorn"],
+Sagitarius:["Aries","Leo","Libra","Aquarius"],
+Capricorn:["Taurus","Virgo","Scorpio","Pisces"],
+Aquarius:["Gemini","Libra","Aries","Sagitarius"],
+Pisces:["Cancer","Scorpio","Taurus","Capricorn"]
+};
+
+const descriptions = {
+Api:"Semangat, berani, spontan, dan penuh energi.",
+Tanah:"Stabil, realistis, sabar, dan bertanggung jawab.",
+Udara:"Komunikatif, cerdas, fleksibel, dan kreatif.",
+Air:"Peka, intuitif, emosional, dan penyayang."
+};
+
+
+// GALERI MONYET
+
+function displayMonkeyGallery() {
+
+    const gallery=document.getElementById("monkeyGallery");
+
+    // Foto menggunakan file lokal yang disertakan dalam folder project.
+    // Pastikan nama file foto tidak diubah agar semua gambar tampil.
+    const monkeys=[
+        {
+            name:"Si Ganteng",
+            desc:"Tatapan penuh cinta ❤️",
+            image:"monyet6.jpg"
+        },
+        {
+            name:"Si Manis",
+            desc:"Senyum paling menawan 😍",
+            image:"monyet5.jpg"
+        },
+        {
+            name:"Si Imut",
+            desc:"Lucu dan menggemaskan 🥰",
+            image:"monyet4.jpg"
+        },
+        {
+            name:"Si Misterius",
+            desc:"Penuh pesona dan rahasia ✨",
+            image:"monyet3.jpg"
+        },
+        {
+            name:"Si Romantis",
+            desc:"Siap menemani hari-harimu 💕",
+            image:"monyet2.jpg"
+        },
+        {
+            name:"Si Setia",
+            desc:"Calon pasangan idaman",
+            image:"monyet1.jpg"
+        }
+    ];
+
+    gallery.innerHTML="";
+
+    monkeys.forEach(monkey=> {
+
+        const card=document.createElement("div");
+        card.className="monkey-card";
+
+        const img=document.createElement("img");
+        img.src=monkey.image;
+        img.alt=monkey.name;
+        img.loading="lazy";
+
+        img.onerror=function() {
+            img.onerror=null;
+            img.removeAttribute("src");
+            img.alt=monkey.name+" (foto tidak ditemukan)";
+        };
+
+        const title=document.createElement("h4");
+        title.textContent=monkey.name;
+
+        const desc=document.createElement("p");
+        desc.textContent=monkey.desc;
+
+        card.append(img,title,desc);
+        gallery.appendChild(card);
+
+    });
+}
+
+
+// MENDAPATKAN ZODIAK
+
+function getZodiac(date) {
+
+    const month=date.getUTCMonth()+1;
+    const day=date.getUTCDate();
+
+    return zodiacData.find(z=> {
+
+        const current=month*100+day;
+        const start=z.start[0]*100+z.start[1];
+        const end=z.end[0]*100+z.end[1];
+
+        if(start>end) {
+            return current>=start || current<=end;
+        }
+
+        return current>=start && current<=end;
+
+    });
+}
+
+
+// ANGKA KEHIDUPAN
+
+function calculateLifePath(dateString) {
+
+    let digits=dateString.replaceAll("-","");
+
+    let sum=[...digits].reduce(
+        (total,n)=>total+Number(n),0
+    );
+
+    while(sum>9 && ![11,22,33].includes(sum)) {
+        sum=[...String(sum)].reduce(
+            (total,n)=>total+Number(n),0
+        );
+    }
+
+    return sum;
+}
+
+
+// PROSES FORM
+
+let currentResult="";
+
+document.getElementById("loveForm").addEventListener(
+"submit",function(event) {
+
+    event.preventDefault();
+
+    const nama=document.getElementById("nama").value.trim();
+    const tanggal=document.getElementById("tanggal").value;
+    const jam=document.getElementById("jam").value;
+    const kota=document.getElementById("kota").value.trim();
+
+    const birthDate=new Date(tanggal+"T12:00:00Z");
+
+    if(!nama || !tanggal || !jam || !kota) {
+        alert("Lengkapi semua data terlebih dahulu.");
+        return;
+    }
+
+    if(isNaN(birthDate.getTime()) || birthDate>new Date()) {
+        alert("Tanggal lahir tidak valid.");
+        return;
+    }
+
+    const zodiac=getZodiac(birthDate);
+
+    if(!zodiac) {
+        alert("Tanggal lahir tidak valid.");
+        return;
+    }
+
+    const life=calculateLifePath(tanggal);
+    const partner=partnerData[zodiac.name];
+    const matches=compatibility[zodiac.name];
+
+    document.getElementById("welcome").innerText=
+        "Halo "+nama+"! Berikut hasil pencarian jodohmu.";
+
+    document.getElementById("zodiac").innerText=
+        zodiac.symbol+" "+zodiac.name;
+
+    document.getElementById("zodiacDesc").innerText=
+        zodiac.desc;
+
+    document.getElementById("lifePath").innerText=life;
+
+    document.getElementById("lifeDesc").innerText=
+        "Angka numerologi kelahiranmu.";
+
+    document.getElementById("element").innerText=
+        zodiac.element;
+
+    document.getElementById("elementDesc").innerText=
+        descriptions[zodiac.element];
+
+    document.getElementById("birthInfo").innerText=
+        tanggal+" • "+jam;
+
+    document.getElementById("birthCity").innerText=kota;
+
+    document.getElementById("partner").innerText=partner.ideal;
+
+    document.getElementById("physical").innerText=partner.physical;
+
+    document.getElementById("character").innerHTML=
+        partner.traits.map(x=>`<li>${x}</li>`).join("");
+
+    // TAMPILKAN GALERI MONYET
+
+    displayMonkeyGallery();
+
+    // TAMPILKAN KEC0COKAN
+
+    const matchContainer=document.getElementById("matches");
+    matchContainer.innerHTML="";
+
+    matches.forEach((match,index)=> {
+
+        const item=document.createElement("div");
+        item.className="match-item";
+
+        const left=document.createElement("span");
+        left.innerText=(index+1)+". "+match;
+
+        const right=document.createElement("strong");
+        right.innerText="♡ Berpotensi cocok";
+
+        item.append(left,right);
+        matchContainer.appendChild(item);
+
+    });
+
+    // SKOR ILUSTRATIF
+
+    const score=80+((life+zodiac.name.length*3)%16);
+
+    document.getElementById("score").innerText=score+"%";
+
+    document.getElementById("progress").style.width=score+"%";
+
+    document.getElementById("scoreDesc").innerText=
+        "Skor ini hanya ilustrasi hiburan, bukan ukuran ilmiah kecocokan pasangan.";
+
+    const messages=[
+        "Jangan terburu-buru mencari cinta. Bangun hubungan yang sehat dengan komunikasi dan kepercayaan.",
+        "Pasangan yang tepat adalah seseorang yang bersedia tumbuh bersama.",
+        "Jangan hanya melihat penampilan. Perhatikan karakter, kejujuran, dan kesetiaan.",
+        "Cinta membutuhkan kesabaran, pengertian, dan usaha dari kedua belah pihak."
+    ];
+
+    document.getElementById("message").innerText=
+        messages[life%messages.length];
+
+    currentResult=
+    `DESTINY MATCH
+Nama: ${nama}
+Zodiak: ${zodiac.name}
+Angka kehidupan: ${life}
+Pasangan ideal: ${partner.ideal}
+Gambaran fisik: ${partner.physical}
+Zodiak yang berpotensi cocok: ${matches.join(", ")}
+Skor ilustratif: ${score}%
+
+Hasil untuk hiburan dan refleksi diri.`;
+
+    document.getElementById("result").style.display="block";
+    document.getElementById("formSection").style.display="none";
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth"
+    });
+
+});
+
+
+// SALIN HASIL
+
+function copyResult() {
+
+    if(!currentResult) return;
+
+    navigator.clipboard.writeText(currentResult)
+    .then(()=>alert("Hasil berhasil disalin!"))
+    .catch(()=>alert("Tidak dapat menyalin hasil."));
+
+}
+
+
+// BAGIKAN HASIL
+
+async function shareResult() {
+
+    if(!currentResult) return;
+
+    if(navigator.share) {
+
+        try {
+            await navigator.share({
+                title:"Destiny Match",
+                text:currentResult
+            });
+        } catch(error) {}
+
+    } else {
+        copyResult();
+    }
+}
+
+
+// ULANGI RAMALAN
+
+function resetForm() {
+
+    document.getElementById("loveForm").reset();
+
+    document.getElementById("result").style.display="none";
+
+    document.getElementById("formSection").style.display="block";
+
+    currentResult="";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
